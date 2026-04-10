@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>殡葬人SBTI人格测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#65a387',
+                        secondary: '#e8f5e9',
+                        neutral: '#f5f5f5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
+            }
+            .option-hover:hover {
+                background-color: #e8f5e9;
+                border-color: #65a387;
+            }
+            .option-selected {
+                background-color: #e8f5e9;
+                border-color: #65a387;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-md mx-auto px-4 py-8">
+        <!-- 头部 -->
+        <div id="header" class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">🪦 殡葬人 SBTI 人格测试</h1>
+            <p class="text-gray-500 text-sm">测一测你是哪种殡葬人专属人格</p>
+        </div>
+
+        <!-- 开始页 -->
+        <div id="start-page" class="block">
+            <div class="bg-white rounded-2xl p-6 card-shadow mb-6">
+                <div class="text-center">
+                    <p class="text-gray-600 mb-6">
+                        这是专属于殡葬从业者的趣味人格测试，20道题，帮你看清你在工作中的真实状态。
+                    </p>
+                    <button id="start-btn" class="bg-primary text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition">
+                        开始测试
+                    </button>
+                </div>
+            </div>
+
+            <!-- 人格预览 -->
+            <div class="bg-white rounded-2xl p-6 card-shadow">
+                <h3 class="font-medium text-gray-800 mb-4">8种专属人格，你是哪一种？</h3>
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/x1XV1wLtYr" class="w-12 h-12 mx-auto rounded-full mb-1" alt="守墓人">
+                        <p class="text-xs text-gray-600">守墓人</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/3th91wLtYq" class="w-12 h-12 mx-auto rounded-full mb-1" alt="人形纸巾">
+                        <p class="text-xs text-gray-600">人形纸巾</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/X4Dz1wLtYt" class="w-12 h-12 mx-auto rounded-full mb-1" alt="事故吸收体">
+                        <p class="text-xs text-gray-600">吸收体</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/MHNX1wLtYr" class="w-12 h-12 mx-auto rounded-full mb-1" alt="段子手">
+                        <p class="text-xs text-gray-600">段子手</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/xS1l1wLtYr" class="w-12 h-12 mx-auto rounded-full mb-1" alt="静音炸弹">
+                        <p class="text-xs text-gray-600">静音炸弹</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/kFV61wLtYs" class="w-12 h-12 mx-auto rounded-full mb-1" alt="设计师">
+                        <p class="text-xs text-gray-600">设计师</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/TrGf1wLtZA" class="w-12 h-12 mx-auto rounded-full mb-1" alt="冷处理">
+                        <p class="text-xs text-gray-600">冷处理</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://aka.doubaocdn.com/s/znwx1wLtZ8" class="w-12 h-12 mx-auto rounded-full mb-1" alt="幽灵">
+                        <p class="text-xs text-gray-600">在场幽灵</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题页 -->
+        <div id="question-page" class="hidden">
+            <!-- 进度条 -->
+            <div class="mb-6">
+                <div class="flex justify-between text-sm text-gray-500 mb-2">
+                    <span>答题进度</span>
+                    <span id="progress-text">1/20</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 card-shadow">
+                <h2 id="question-title" class="text-lg font-medium text-gray-800 mb-6">1. 家属在告别厅突然崩溃，你会：</h2>
+                <div class="space-y-3">
+                    <div class="option border border-gray-200 rounded-xl p-4 option-hover cursor-pointer transition" data-answer="A">
+                        <span class="font-medium text-gray-700">A. </span>
+                        <span class="text-gray-600">主动上前安抚情绪</span>
+                    </div>
+                    <div class="option border border-gray-200 rounded-xl p-4 option-hover cursor-pointer transition" data-answer="B">
+                        <span class="font-medium text-gray-700">B. </span>
+                        <span class="text-gray-600">保持专业稳定回应</span>
+                    </div>
+                    <div class="option border border-gray-200 rounded-xl p-4 option-hover cursor-pointer transition" data-answer="C">
+                        <span class="font-medium text-gray-700">C. </span>
+                        <span class="text-gray-600">优先稳住流程推进</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-between">
+                <button id="prev-btn" class="px-6 py-2 border border-gray-300 rounded-full text-gray-600 hover:bg-gray-100 transition">
+                    上一题
+                </button>
+                <button id="next-btn" class="hidden ml-auto px-6 py-2 bg-primary text-white rounded-full hover:opacity-90 transition hidden" disabled>
+                    下一题
+                </button>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div id="result-page" class="hidden">
+            <!-- 结果头部 -->
+            <div class="bg-white rounded-2xl p-6 card-shadow mb-6 text-center">
+                <p class="text-gray-500 mb-2">你的人格类型是：</p>
+                <h2 id="result-name-cn" class="text-3xl font-bold text-gray-800 mb-1">在场幽灵</h2>
+                <p id="result-name-en" class="text-xl text-primary mb-4">Ghost Mode</p>
+                <img id="result-avatar" src="https://aka.doubaocdn.com/s/znwx1wLtZ8" class="w-48 h-48 mx-auto rounded-2xl mb-4" alt="人格头像">
+                <p id="result-slogan" class="text-gray-700 text-lg">你人在现场，但心不完全在。</p>
+            </div>
+
+            <!-- 主类型卡片 -->
+            <div class="bg-white rounded-2xl p-6 card-shadow mb-6">
+                <h3 class="font-medium text-gray-800 mb-4">你的主类型</h3>
+                <p id="result-type-title" class="text-2xl font-bold text-gray-800 mb-3 text-center">在场幽灵<br><span class="text-lg text-primary font-normal">Ghost Mode</span></p>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <span id="result-match" class="bg-secondary text-green-600 text-sm px-3 py-1 rounded-full">匹配度 91% · 精准命中 9/15 维</span>
+                </div>
+                <p class="text-gray-600 text-center">维度命中度较高，当前结果可视为你的第一人格画像。</p>
+            </div>
+
+            <!-- 解读卡片 -->
+            <div class="bg-white rounded-2xl p-6 card-shadow mb-6">
+                <h3 class="font-medium text-gray-800 mb-4">该人格的简单解读</h3>
+                <div class="mb-4">
+                    <p class="text-gray-600 mb-2"><span class="font-medium">特征：</span><span id="result-features">疏离感、低情绪投入、自动运行</span></p>
+                    <p class="text-gray-600"><span class="font-medium">标签：</span><span id="result-tags">#机械营业 #情绪抽离 #存在但不深陷</span></p>
+                </div>
+                <p id="result-desc" class="text-gray-600 leading-relaxed">
+                    你能完美完成所有工作，适应所有场景，但很少真正 “进入” 情绪。你像一个冷静的观察者，减少了消耗，也减少了连接。你不痛苦，也不热烈，只是平稳地，继续在这里。
+                </p>
+            </div>
+
+            <!-- 分享按钮 -->
+            <div class="text-center">
+                <button id="share-btn" class="bg-primary text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition">
+                    分享我的结果
+                </button>
+                <button id="restart-btn" class="ml-4 border border-gray-300 text-gray-600 px-8 py-3 rounded-full font-medium hover:bg-gray-100 transition">
+                    重新测试
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 题目数据
+        const questions = [
+            {
+                title: "1. 家属在告别厅突然崩溃，你会：",
+                A: "主动上前安抚情绪",
+                B: "保持专业稳定回应",
+                C: "优先稳住流程推进"
+            },
+            {
+                title: "2. 面对家属反复追忆逝者，你更倾向：",
+                A: "安静认真倾听",
+                B: "简单回应并引导流程",
+                C: "适度控制节奏避免延伸"
+            },
+            {
+                title: "3. 遇到年轻逝者时：",
+                A: "内心情绪明显波动",
+                B: "有所感触但保持克制",
+                C: "专注工作不做过多联想"
+            },
+            {
+                title: "4. 下班后你通常：",
+                A: "仍会回想工作场景",
+                B: "偶尔想起片段",
+                C: "基本不会回想"
+            },
+            {
+                title: "5. 家属情绪失控时你：",
+                A: "容易被带动情绪",
+                B: "稳住状态耐心安抚",
+                C: "保持专业距离"
+            },
+            {
+                title: "6. 你更擅长：",
+                A: "精细操作与细节处理",
+                B: "多方协调与现场统筹",
+                C: "整体规划与方案设计"
+            },
+            {
+                title: "7. 告别厅布置时你更在意：",
+                A: "微小细节是否到位",
+                B: "整体氛围平衡舒适",
+                C: "最终呈现的整体效果"
+            },
+            {
+                title: "8. 学习新服务流程时你：",
+                A: "反复打磨细节动作",
+                B: "理解逻辑后再操作",
+                C: "边做边适应调整"
+            },
+            {
+                title: "9. 做定制化告别服务时你会：",
+                A: "追求细节极致完整",
+                B: "平衡需求与现实资源",
+                C: "快速出方案高效落地"
+            },
+            {
+                title: "10. 工作中你更像：",
+                A: "严谨执行者",
+                B: "现场协调者",
+                C: "仪式设计者"
+            },
+            {
+                title: "11. 不合规但家属强烈要求，你会：",
+                A: "坚守原则坚决拒绝",
+                B: "耐心解释并安抚情绪",
+                C: "寻找合规替代方案"
+            },
+            {
+                title: "12. 规范与实操经验冲突时：",
+                A: "严格以规范为准",
+                B: "适度灵活理解调整",
+                C: "以最终结果为导向"
+            },
+            {
+                title: "13. 面对严格单据流程时你：",
+                A: "完全按标准执行",
+                B: "在框架内适度灵活",
+                C: "主动优化简化流程"
+            },
+            {
+                title: "14. 家属情绪影响决策时你：",
+                A: "不受情绪干扰",
+                B: "轻微考虑情绪因素",
+                C: "主动调整沟通方式"
+            },
+            {
+                title: "15. 你更相信：",
+                A: "制度与规则",
+                B: "经验与分寸",
+                C: "人情与体谅"
+            },
+            {
+                title: "16. 既定工作被突发情况打乱时你：",
+                A: "不太适应节奏变化",
+                B: "快速调整逐步适应",
+                C: "轻松切换高效应对"
+            },
+            {
+                title: "17. 夜间紧急遗体接运时你：",
+                A: "严格按流程执行",
+                B: "根据现场灵活调整",
+                C: "快速反应直接处置"
+            },
+            {
+                title: "18. 多任务同时进行时你：",
+                A: "按顺序逐一推进",
+                B: "统筹协调同步处理",
+                C: "灵活切换高效完成"
+            },
+            {
+                title: "19. 现场突发问题出现时你：",
+                A: "按规范步骤处理",
+                B: "边处置边微调方案",
+                C: "直击核心快速解决"
+            },
+            {
+                title: "20. 你更喜欢的工作节奏：",
+                A: "稳定规律可预期",
+                B: "适度变化但可控",
+                C: "高挑战高应变"
+            }
+        ];
+
+        // 人格数据
+        const personalities = {
+            sop: {
+                name_cn: "SOP守墓人",
+                name_en: "Process Ghost",
+                avatar: "https://aka.doubaocdn.com/s/x1XV1wLtYr",
+                slogan: "你最核心的价值，是不出错。",
+                match: "92%",
+                hit: "10/15",
+                features: "规则至上、流程严谨、低容错、高安全感",
+                tags: "#流程优先 #标准即安全 #零失误守护者",
+                desc: "你习惯用流程抵御行业里的一切不确定性，因为你比谁都清楚，一步错就可能步步难。你不是冷漠，只是极度谨慎。你不靠情绪做判断，只靠规范与经验，让整个系统平稳运转。但也正因如此，你偶尔会忽略家属情绪里最柔软的那部分温度。"
+            },
+            sponge: {
+                name_cn: "人形纸巾",
+                name_en: "Emo Sponge",
+                avatar: "https://aka.doubaocdn.com/s/3th91wLtYq",
+                slogan: "你很难分清，别人的悲伤和自己的悲伤。",
+                match: "95%",
+                hit: "8/15",
+                features: "高共情、易吸收情绪、难以快速抽离",
+                tags: "#替家属难过 #情绪共振体 #下班还在复盘",
+                desc: "你在岗位上最先接住的，从来不是流程，而是情绪。家属崩溃时，你做不到冷眼旁观，会不自觉地一同沉入情绪里。你记住的不只是业务，还有哭声、细节、眼神与遗憾。你不是不专业，只是太容易把别人的重量扛在自己身上。久而久之你会发现，最累的不是工作，是那些你以为已经结束，却还留在心底的东西。"
+            },
+            fixer: {
+                name_cn: "事故吸收体",
+                name_en: "Fixer Mode",
+                avatar: "https://aka.doubaocdn.com/s/X4Dz1wLtYt",
+                slogan: "场面越乱，你越清醒。",
+                match: "89%",
+                hit: "7/15",
+                features: "应变极强、抗压稳定、执行导向",
+                tags: "#现场定海神针 #突发终结者 #救场专业户",
+                desc: "顺顺利利的日子里你未必显眼，但只要一出问题，所有人都会下意识看向你。你擅长在混乱中做判断，在压力下立刻行动，话不多，事办得漂亮。久而久之，你也习惯了永远在“救场”的人生模式。"
+            },
+            joker: {
+                name_cn: "地狱段子手",
+                name_en: "Dark Joker",
+                avatar: "https://aka.doubaocdn.com/s/MHNX1wLtYr",
+                slogan: "你用玩笑，接住那些说不出口的沉重。",
+                match: "87%",
+                hit: "6/15",
+                features: "幽默防御、情绪转化、外向解压",
+                tags: "#不笑就崩了 #殡葬梗王 #气氛调节机",
+                desc: "你把生死重量变成段子，不是轻佻，而是你独有的生存方式。外人看你轻松洒脱，只有你自己知道，这是不让自己崩溃的保护壳。当一切都被幽默化解后，有时你也会恍惚：到底是真的释怀，还是只是习惯了伪装。"
+            },
+            mute: {
+                name_cn: "静音炸弹",
+                name_en: "Mute Core",
+                avatar: "https://aka.doubaocdn.com/s/xS1l1wLtYr",
+                slogan: "你不是没情绪，只是全都压住了。",
+                match: "93%",
+                hit: "10/15",
+                features: "情绪内敛、内心内耗、极少表达",
+                tags: "#不说但都懂 #情绪慢性积累 #延迟爆发",
+                desc: "你很少外露情绪，但不代表无感。你把所有触动、难过、压力都向内收纳，表面平静如水，内心早已高速运转。你能撑很久，但不是无限。只是你还没找到，一个可以安全卸下负担的出口。"
+            },
+            maker: {
+                name_cn: "送行设计师",
+                name_en: "Ritual Maker",
+                avatar: "https://aka.doubaocdn.com/s/kFV61wLtYs",
+                slogan: "你在意的从来不是流程，而是如何好好告别。",
+                match: "90%",
+                hit: "8/15",
+                features: "仪式感、创造力、意义驱动、细节温柔",
+                tags: "#认真送别 #仪式美学 #让告别有温度",
+                desc: "你从不把殡葬当成机械工作，你相信每一场告别都值得被认真对待。你会主动打磨细节，让仪式更贴合逝者一生，让家属不留遗憾。你是为“告别”赋予意义的人，只是现实常常不允许你做到百分百完美。"
+            },
+            cold: {
+                name_cn: "冷处理机器",
+                name_en: "Cold Unit",
+                avatar: "https://aka.doubaocdn.com/s/TrGf1wLtZA",
+                slogan: "你先关掉情绪，再处理事情。",
+                match: "88%",
+                hit: "7/15",
+                features: "高度抽离、极度理性、专业稳定",
+                tags: "#专业至上 #情绪隔离器 #理性执行派",
+                desc: "你早已练就把情绪关在工作之外的能力，不被带入、不被影响，稳定、清晰、高效。但时间久了你会发现，被隔离的不只是悲伤，还有一部分本该柔软的“人味”，也一并被你关在了门外。"
+            },
+            ghost: {
+                name_cn: "在场幽灵",
+                name_en: "Ghost Mode",
+                avatar: "https://aka.doubaocdn.com/s/znwx1wLtZ8",
+                slogan: "你人在现场，但心不完全在。",
+                match: "91%",
+                hit: "9/15",
+                features: "疏离感、低情绪投入、自动运行",
+                tags: "#机械营业 #情绪抽离 #存在但不深陷",
+                desc: "你能完美完成所有工作，适应所有场景，但很少真正 “进入” 情绪。你像一个冷静的观察者，减少了消耗，也减少了连接。你不痛苦，也不热烈，只是平稳地，继续在这里。"
+            }
+        };
+
+        // 状态
+        let currentQuestion = 0;
+        let answers = [];
+        let dimensionScores = {
+            emotion: 0, // 情绪处理: A=共情, B=平衡, C=抽离
+            work: 0,   // 工作方式: A=细节, B=协调, C=规划
+            rule: 0,   // 规则vs灵活: A=规则, B=平衡, C=灵活
+           应变: 0    // 应变能力: A=稳定, B=调整, C=应变
+        };
+
+        // DOM元素
+        const startPage = document.getElementById('start-page');
+        const questionPage = document.getElementById('question-page');
+        const resultPage = document.getElementById('result-page');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const questionTitle = document.getElementById('question-title');
+        const options = document.querySelectorAll('.option');
+        const shareBtn = document.getElementById('share-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // 开始测试
+        startBtn.addEventListener('click', () => {
+            startPage.classList.add('hidden');
+            questionPage.classList.remove('hidden');
+            loadQuestion(0);
+        });
+
+        // 加载题目
+        function loadQuestion(index) {
+            currentQuestion = index;
+            const q = questions[index];
+            questionTitle.textContent = q.title;
+            
+            // 更新选项
+            const optionEls = document.querySelectorAll('.option');
+            optionEls[0].querySelector('span:last-child').textContent = q.A;
+            optionEls[1].querySelector('span:last-child').textContent = q.B;
+            optionEls[2].querySelector('span:last-child').textContent = q.C;
+            
+            // 重置选项状态
+            optionEls.forEach(el => {
+                el.classList.remove('option-selected');
+            });
+            
+            // 如果已经答过这题，恢复选中状态
+            if (answers[index]) {
+                optionEls.find(el => el.dataset.answer === answers[index]).classList.add('option-selected');
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+            
+            // 更新进度
+            const progress = ((index + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${index + 1}/${questions.length}`;
+            
+            // 显示/隐藏上一题按钮
+            if (index > 0) {
+                prevBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+            
+            // 最后一题修改下一题按钮文字
+            if (index === questions.length - 1) {
+                nextBtn.textContent = '查看结果';
+            } else {
+                nextBtn.textContent = '下一题';
+            }
+        }
+
+        // 选项点击
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', () => {
+                // 重置所有选项
+                document.querySelectorAll('.option').forEach(el => {
+                    el.classList.remove('option-selected');
+                });
+                // 选中当前
+                option.classList.add('option-selected');
+                // 记录答案
+                answers[currentQuestion] = option.dataset.answer;
+                // 启用下一题
+                nextBtn.disabled = false;
+                // 选完自动跳转到下一题，加小延迟让用户看到选中效果
+                setTimeout(() => {
+                    nextBtn.click();
+                }, 300);
+            });
+        });
+
+        // 下一题
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            } else {
+                // 计算结果
+                calculateResult();
+                // 显示结果页
+                questionPage.classList.add('hidden');
+                resultPage.classList.remove('hidden');
+            }
+        });
+
+        // 上一题
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        });
+
+        // 计算结果
+        function calculateResult() {
+            // 重置维度分数
+            let aCount = 0, bCount = 0, cCount = 0;
+            answers.forEach(ans => {
+                if (ans === 'A') aCount++;
+                else if (ans === 'B') bCount++;
+                else cCount++;
+            });
+
+            // 判断人格类型
+            let personality;
+            if (aCount >= 12) {
+                // A多，规则/共情/细节
+                personality = personalities.sop;
+            } else if (cCount >= 12) {
+                // C多，应变/理性/灵活
+                personality = personalities.fixer;
+            } else if (aCount >= 8 && aCount < 12) {
+                // A偏多，共情
+                if (bCount > cCount) {
+                    personality = personalities.sponge;
+                } else {
+                    personality = personalities.mute;
+                }
+            } else if (cCount >= 8 && cCount < 12) {
+                // C偏多，应变
+                if (bCount > aCount) {
+                    personality = personalities.maker;
+                } else {
+                    personality = personalities.joker;
+                }
+            } else if (bCount >= 10) {
+                // B多，平衡
+                personality = personalities.cold;
+            } else {
+                // 其他情况，默认幽灵
+                personality = personalities.ghost;
+            }
+
+            // 更新结果页
+            document.getElementById('result-name-cn').textContent = personality.name_cn;
+            document.getElementById('result-name-en').textContent = personality.name_en;
+            document.getElementById('result-avatar').src = personality.avatar;
+            document.getElementById('result-slogan').textContent = personality.slogan;
+            document.getElementById('result-type-title').innerHTML = `${personality.name_cn}<br><span class="text-lg text-primary font-normal">${personality.name_en}</span>`;
+            document.getElementById('result-match').textContent = `匹配度 ${personality.match} · 精准命中 ${personality.hit} 维`;
+            document.getElementById('result-features').textContent = personality.features;
+            document.getElementById('result-tags').textContent = personality.tags;
+            document.getElementById('result-desc').textContent = personality.desc;
+        }
+
+        // 分享
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的殡葬人SBTI人格测试结果',
+                    text: '测一测你是哪种殡葬人专属人格！',
+                    url: window.location.href
+                });
+            } else {
+                // 复制链接
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('链接已复制，快去分享给同事吧！');
+                });
+            }
+        });
+
+        // 重新测试
+        restartBtn.addEventListener('click', () => {
+            // 重置状态
+            currentQuestion = 0;
+            answers = [];
+            // 重置页面
+            resultPage.classList.add('hidden');
+            startPage.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
